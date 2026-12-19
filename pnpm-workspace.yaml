@@ -9,3 +9,10 @@ allowBuilds:
   prisma: true
   sharp: false
   unrs-resolver: false
+
+# Security patches the parents haven't picked up yet. Same major, scoped to one parent each.
+# Remove when prisma's @prisma/config ships effect >=3.22.1 (GHSA-7589-6fvf-x4pw)
+# and @nestjs/cli ships minimatch >=11.0.10 (GHSA-3924-r96c-gp9w).
+overrides:
+  "@prisma/config>effect": 3.22.6
+  "@nestjs/cli>minimatch": 11.0.11
